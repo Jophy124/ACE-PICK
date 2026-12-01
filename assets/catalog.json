@@ -1,0 +1,330 @@
+[
+  {
+    "id": "best-seller-set",
+    "title": "Best Seller Set",
+    "category": "Sets",
+    "description": "Two paddles, bag, and balls for retail and club buyers.",
+    "variants": [
+      {
+        "id": "bestSellerSet",
+        "design": "Standard",
+        "images": [
+          "/assets/media/best-seller-set-bestsellerset-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gold-box-set",
+    "title": "Gold Box Set",
+    "category": "Sets",
+    "description": "Gold box set.",
+    "variants": [
+      {
+        "id": "apexGold",
+        "design": "Standard",
+        "images": [
+          "/assets/media/gold-box-set-apexgold-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hard-case-set",
+    "title": "Hard Case Set",
+    "category": "Sets",
+    "description": "Hard case set.",
+    "variants": [
+      {
+        "id": "apexCase",
+        "design": "Standard",
+        "images": [
+          "/assets/media/hard-case-set-apexcase-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "black-box-set",
+    "title": "Black Box Set",
+    "category": "Sets",
+    "description": "Black box set.",
+    "variants": [
+      {
+        "id": "apexBlack",
+        "design": "Standard",
+        "images": [
+          "/assets/media/black-box-set-apexblack-1.jpg",
+          "/assets/media/black-box-set-apexblack-2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "large-logo-carbon-box-set",
+    "title": "Large-logo Carbon Box Set",
+    "category": "Sets",
+    "description": "Large-logo carbon paddle gift box set.",
+    "variants": [
+      {
+        "id": "largeLogoBoxSet",
+        "design": "Standard",
+        "images": [
+          "/assets/media/large-logo-carbon-box-set-largelogoboxset-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professional-large-logo-paddle",
+    "title": "Professional Large-logo Paddle",
+    "category": "Professional",
+    "description": "Professional paddle with large ACE PICK branding.",
+    "variants": [
+      {
+        "id": "largeLogoPro",
+        "design": "Standard",
+        "images": [
+          "/assets/media/professional-large-logo-paddle-largelogopro-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "professional-foam-paddle",
+    "title": "Professional Foam Paddle",
+    "category": "Professional",
+    "description": "Professional foam paddle.",
+    "variants": [
+      {
+        "id": "apexFoam",
+        "design": "Standard",
+        "images": [
+          "/assets/media/professional-foam-paddle-apexfoam-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "advanced-carbon-paddle",
+    "title": "Advanced Carbon Paddle",
+    "category": "Advanced",
+    "description": "Cold-press carbon paddle views for retail and club buyers.",
+    "variants": [
+      {
+        "id": "ascentFlat02",
+        "design": "ascent Flat 02",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentflat02-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat02-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat02-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat02-4.jpg"
+        ]
+      },
+      {
+        "id": "ascentFlat03",
+        "design": "ascent Flat 03",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentflat03-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat03-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat03-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat03-4.jpg"
+        ]
+      },
+      {
+        "id": "ascentFlat04",
+        "design": "ascent Flat 04",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentflat04-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat04-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat04-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat04-4.jpg"
+        ]
+      },
+      {
+        "id": "ascentFlat05",
+        "design": "ascent Flat 05",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentflat05-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat05-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat05-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentflat05-4.jpg"
+        ]
+      },
+      {
+        "id": "ascentRound06",
+        "design": "ascent Round 06",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentround06-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround06-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround06-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround06-4.jpg"
+        ]
+      },
+      {
+        "id": "ascentRound07",
+        "design": "ascent Round 07",
+        "images": [
+          "/assets/media/advanced-carbon-paddle-ascentround07-1.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround07-2.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround07-3.jpg",
+          "/assets/media/advanced-carbon-paddle-ascentround07-4.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "beginner-fiberglass-paddle",
+    "title": "Beginner Fiberglass Paddle",
+    "category": "Beginner",
+    "description": "Fiberglass paddle.",
+    "variants": [
+      {
+        "id": "foundation01",
+        "design": "foundation 01",
+        "images": [
+          "/assets/media/beginner-fiberglass-paddle-foundation01-1.png"
+        ]
+      },
+      {
+        "id": "foundation02",
+        "design": "foundation 02",
+        "images": [
+          "/assets/media/beginner-fiberglass-paddle-foundation02-1.png"
+        ]
+      },
+      {
+        "id": "foundation03",
+        "design": "foundation 03",
+        "images": [
+          "/assets/media/beginner-fiberglass-paddle-foundation03-1.png"
+        ]
+      },
+      {
+        "id": "foundation04",
+        "design": "foundation 04",
+        "images": [
+          "/assets/media/beginner-fiberglass-paddle-foundation04-1.png"
+        ]
+      },
+      {
+        "id": "foundation05",
+        "design": "foundation 05",
+        "images": [
+          "/assets/media/beginner-fiberglass-paddle-foundation05-1.png"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "basic-ball-bag",
+    "title": "Basic Ball Bag",
+    "category": "Bag",
+    "description": "Basic pickleball bag from the retail price list. Bag only, paddle not included.",
+    "variants": [
+      {
+        "id": "basicBallBag",
+        "design": "Standard",
+        "images": [
+          "/assets/media/basic-ball-bag-basicballbag-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "single-paddle-cover",
+    "title": "Single Paddle Cover",
+    "category": "Bag",
+    "description": "Single paddle cover from the retail price list. Cover only, paddle not included.",
+    "variants": [
+      {
+        "id": "singlePaddleCover",
+        "design": "Standard",
+        "images": [
+          "/assets/media/single-paddle-cover-singlepaddlecover-1.jpg",
+          "/assets/media/single-paddle-cover-singlepaddlecover-2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pickleball-sling-bag",
+    "title": "Pickleball Sling Bag",
+    "category": "Bag",
+    "description": "Pickleball sling bag from the retail price list. Bag only, paddle not included.",
+    "variants": [
+      {
+        "id": "pickleballSlingBag",
+        "design": "Standard",
+        "images": [
+          "/assets/media/pickleball-sling-bag-pickleballslingbag-1.jpg",
+          "/assets/media/pickleball-sling-bag-pickleballslingbag-2.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logo-injection-ball",
+    "title": "Logo Injection Ball",
+    "category": "Balls",
+    "description": "Injection molded pickleball. Available as ACE PICK logo ball or plain color injection ball.",
+    "variants": [
+      {
+        "id": "injectionBallsLogo",
+        "design": "Standard",
+        "images": [
+          "/assets/media/logo-injection-ball-injectionballslogo-1.jpg",
+          "/assets/media/logo-injection-ball-injectionballslogo-2.png",
+          "/assets/media/logo-injection-ball-injectionballslogo-3.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logo-rotomolded-ball",
+    "title": "Logo Rotomolded Ball",
+    "category": "Balls",
+    "description": "One-piece rotomolded pickleball with ACE PICK logo.",
+    "variants": [
+      {
+        "id": "rotomoldedBallsLogo",
+        "design": "Standard",
+        "images": [
+          "/assets/media/logo-rotomolded-ball-rotomoldedballslogo-1.jpg",
+          "/assets/media/logo-rotomolded-ball-rotomoldedballslogo-2.jpg",
+          "/assets/media/logo-rotomolded-ball-rotomoldedballslogo-3.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "green-steel-frame-net",
+    "title": "Green Steel Frame Net",
+    "category": "Net",
+    "description": "Green steel frame net.",
+    "variants": [
+      {
+        "id": "netGreenSteel",
+        "design": "Standard",
+        "images": [
+          "/assets/media/green-steel-frame-net-netgreensteel-1.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "black-mobile-net",
+    "title": "Black Mobile Net",
+    "category": "Net",
+    "description": "Black mobile net.",
+    "variants": [
+      {
+        "id": "netBlackMobile",
+        "design": "Standard",
+        "images": [
+          "/assets/media/black-mobile-net-netblackmobile-1.jpg"
+        ]
+      }
+    ]
+  }
+]

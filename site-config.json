@@ -1,0 +1,27 @@
+{
+  "id": "acepick",
+  "brand": "ACE PICK",
+  "domain": "acepickpaddles.com",
+  "email": "celia@acepickpaddles.com",
+  "port": 3000,
+  "prefix": "ACE",
+  "publicFiles": [
+    "/",
+    "/index.html",
+    "/styles.css",
+    "/script.js",
+    "/privacy.html",
+    "/404.html",
+    "/admin.html",
+    "/robots.txt",
+    "/sitemap.xml",
+    "/llms.txt",
+    "/favicon.ico",
+    "/favicon.png",
+    "/favicon-48x48.png",
+    "/favicon-96x96.png",
+    "/favicon-192x192.png",
+    "/brand-distributor",
+    "/brand-distributor/index.html"
+  ]
+}
