@@ -190,7 +190,7 @@ function buildShopCheckoutRedirect(order) {
   const isHostedPayPal = order.payment?.provider === 'PayPal Hosted Button';
   return {
     type: isHostedPayPal ? 'paypal-hosted-button' : 'manual-confirmation',
-    url: `/payment.html?order=${encodeURIComponent(order.id)}`,
+    url: `/shop/payment.html?order=${encodeURIComponent(order.id)}`,
     message: isHostedPayPal
       ? 'Your order is recorded. Continue to PayPal to complete payment.'
       : 'Your order is recorded. Our team will confirm availability, shipping, and payment instructions by email.'

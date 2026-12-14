@@ -74,7 +74,7 @@ function admin(req, res, next) {
   next();
 }
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, service: config.id, release: '20261214-live' }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, service: config.id, release: '20261214-retail1' }));
 app.post('/api/inquiries', async (req, res) => {
   const origin = req.get('origin');
   if (origin && origin !== 'null') {

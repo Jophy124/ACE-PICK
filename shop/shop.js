@@ -1,4 +1,4 @@
-// Single-product checkout. Payment providers are intentionally disabled until a later release.
+// Single-product checkout using the existing PayPal hosted payment pages.
 document.addEventListener('DOMContentLoaded', () => {
     const modal = document.getElementById('checkout-modal');
     const form = document.getElementById('checkout-form');
@@ -76,7 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) { submit.disabled = false; if (status) status.textContent = error.message || 'Order could not be created.'; }
     });
     const params = new URLSearchParams(window.location.search);
-    if (params.get('buy')) openCheckout({ dataset: { product: params.get('buy'), price: params.get('price') || '34', image: params.get('image') || 'images/tournament/tournament-gold-box.jpg' } });
+    const requestedProduct = params.get('buy');
+    const selectedProduct = Object.hasOwn(window.ACE_CHECKOUT_CATALOG || {}, requestedProduct) ? window.ACE_CHECKOUT_CATALOG[requestedProduct] : null;
+    if (selectedProduct) openCheckout({ dataset: { product: requestedProduct, price: String(selectedProduct.price), image: selectedProduct.image } });
 });
 
 // --- 2. Animated background canvas ---
