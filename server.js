@@ -28,6 +28,8 @@ app.use((_req, res, next) => {
   next();
 });
 
+app.use(require('./legacy-shop'));
+
 const clean = (value, max = 600) => String(value ?? '').trim().slice(0, max);
 const isEmail = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 let serial = Promise.resolve();
@@ -72,7 +74,7 @@ function admin(req, res, next) {
   next();
 }
 
-app.get('/api/health', (_req, res) => res.json({ ok: true, service: config.id, release: '20261201-reference' }));
+app.get('/api/health', (_req, res) => res.json({ ok: true, service: config.id, release: '20261214-live' }));
 app.post('/api/inquiries', async (req, res) => {
   const origin = req.get('origin');
   if (origin && origin !== 'null') {

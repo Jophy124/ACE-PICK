@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="/shop/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order status | ACE PICK</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20260904-v2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="checkout-success-page">
+    <main class="success-shell">
+        <section class="success-card" id="success-card" hidden>
+            <img src="images/brand/ace-pick-wordmark-nav.png" alt="ACE PICK" class="success-logo">
+            <span class="success-check"><i class="fas fa-check"></i></span>
+            <span class="checkout-kicker">ACE PICK Shop - payment confirmed</span>
+            <h1>THANK YOU</h1>
+            <p>Your payment has been confirmed and your ACE PICK order has been received.</p>
+            <div class="success-order">
+                <span>Order ID</span>
+                <strong id="success-order-id">Pending</strong>
+            </div>
+            <div class="hero-btns">
+                <a href="/shop/" class="btn primary-btn">Back to Shop <i class="fas fa-arrow-right"></i></a>
+                <a href="mailto:celia@jxypaddles.com" class="btn secondary-btn">Contact Support</a>
+            </div>
+        </section>
+        <section class="success-card" id="payment-return-card" hidden>
+            <img src="images/brand/ace-pick-wordmark-nav.png" alt="ACE PICK" class="success-logo">
+            <span class="checkout-kicker">PayPal return received</span>
+            <h1>THANK YOU</h1>
+            <p id="payment-return-message">We received your return from PayPal. The payment is not confirmed yet.</p>
+            <div class="success-order">
+                <span>Order ID</span>
+                <strong id="payment-return-order-id">Pending</strong>
+            </div>
+            <p>ACE PICK will confirm the payment after it is verified with PayPal. Please keep your PayPal receipt.</p>
+            <div class="hero-btns">
+                <a href="/shop/" class="btn primary-btn">Back to Shop <i class="fas fa-arrow-right"></i></a>
+                <a href="mailto:celia@jxypaddles.com" class="btn secondary-btn">Contact Support</a>
+            </div>
+        </section>
+        <section class="payment-error" id="success-error" hidden>
+            <i class="fas fa-circle-exclamation"></i>
+            <h1>Confirmation unavailable</h1>
+            <p id="success-error-message">This order has not been confirmed as paid.</p>
+            <a href="/shop/" class="btn primary-btn">Back to Shop <i class="fas fa-arrow-right"></i></a>
+        </section>
+    </main>
+    <script>
+        const orderId = new URLSearchParams(window.location.search).get('order');
+        const successCard = document.getElementById('success-card');
+        const paymentReturnCard = document.getElementById('payment-return-card');
+        const successError = document.getElementById('success-error');
+        const successErrorMessage = document.getElementById('success-error-message');
+        async function loadConfirmation() {
+            if (!orderId) {
+                successError.hidden = false;
+                successErrorMessage.textContent = 'No confirmed order was provided.';
+                return;
+            }
+            try {
+                const response = await fetch(`/api/shop/checkout/session/${encodeURIComponent(orderId)}`);
+                const result = await response.json();
+                if (!response.ok || !result.order) throw new Error('Order could not be loaded.');
+                if (['paid_sandbox', 'paid'].includes(result.order.status)) {
+                    document.getElementById('success-order-id').textContent = result.order.id;
+                    successCard.hidden = false;
+                    return;
+                }
+                if ([
+                    'Best Seller Set', 'Gold Box Set', 'Hard Case Set', 'Black Box Set', 'Large-logo Carbon Box Set',
+                    'Beginner Fiberglass Paddle - Black', 'Beginner Fiberglass Paddle - Blue',
+                    'Beginner Fiberglass Paddle - Green', 'Beginner Fiberglass Paddle - Orange',
+                    'Beginner Fiberglass Paddle - Red',
+                    'Advanced Carbon Paddle - Black White',
+                    'Advanced Carbon Paddle - Black Green',
+                    'Advanced Carbon Paddle - Black Gradient',
+                    'Advanced Carbon Paddle - Red Gradient',
+                    'Advanced Carbon Paddle - Brown Black',
+                    'Advanced Carbon Paddle - Red Black',
+                    'Professional Large-logo Paddle',
+                    'Professional Foam Paddle',
+                    'Basic Ball Bag', 'Single Paddle Cover',
+                    'Black Pickleball Sling Bag', 'Cream Pickleball Sling Bag',
+                    'Logo Injection Ball', 'Logo Rotomolded Ball',
+                    'Green Steel Frame Net', 'Black Mobile Net'
+                ].includes(result.order.itemName) && result.order.payment?.provider === 'PayPal Hosted Button') {
+                    document.getElementById('payment-return-order-id').textContent = result.order.id;
+                    paymentReturnCard.hidden = false;
+                    return;
+                }
+                throw new Error('Payment has not been confirmed.');
+            } catch (error) {
+                successError.hidden = false;
+                successErrorMessage.textContent = error.message || 'Payment confirmation is unavailable.';
+            }
+        }
+        loadConfirmation();
+    </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><base href="/shop/">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete your order | ACE PICK</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css?v=20261029-bags-exit-v1">
+</head>
+<body class="payment-page">
+    <main class="payment-shell">
+        <a class="payment-brand" href="/shop/"><img src="images/brand/ace-pick-wordmark-nav.png" alt="ACE PICK"></a>
+        <section class="payment-card" id="order-card" hidden>
+            <a class="payment-exit" href="/shop/" aria-label="Exit checkout and return to shop" title="Return to shop"><span aria-hidden="true">&times;</span></a>
+            <div class="payment-card-header">
+                <span class="checkout-kicker" id="order-kicker">Order received</span>
+                <h1 id="order-heading">We have your order</h1>
+                <p id="order-intro">Your order is saved for stock and delivery review. Our team will email you with the final shipping details and payment instructions.</p>
+            </div>
+            <div class="payment-grid">
+                <aside class="payment-order-summary">
+                    <div class="payment-product-line">
+                        <div class="payment-product-icon">ACE</div>
+                        <div><small>Order number</small><strong id="order-id">-</strong></div>
+                    </div>
+                    <dl>
+                        <div><dt>Product</dt><dd id="order-item">-</dd></div>
+                        <div><dt>Quantity</dt><dd id="order-quantity">-</dd></div>
+                        <div><dt>Product total</dt><dd id="order-total">US$0.00</dd></div>
+                        <div><dt>Payment status</dt><dd id="order-status">Awaiting confirmation</dd></div>
+                    </dl>
+                </aside>
+                <div class="payment-method-panel" id="manual-panel" hidden>
+                    <h2>Next step</h2>
+                    <p>We will confirm availability, shipping cost, and the payment method with you before any payment is requested.</p>
+                    <p class="payment-security">Questions? Email <a href="mailto:celia@jxypaddles.com">celia@jxypaddles.com</a> and include your order number.</p>
+                    <a class="btn primary-btn payment-submit" href="/shop/">Back to Shop <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="payment-method-panel" id="paypal-panel" hidden>
+                    <h2>Pay with PayPal</h2>
+                    <p id="paypal-intro">Continue to PayPal's secure checkout. Check that PayPal displays the current product price before confirming.</p>
+                    <form id="paypal-hosted-button" action="https://www.paypal.com/ncp/payment/ZSGUH2PZAVGAS" method="post" target="_blank">
+                        <input type="hidden" name="return" id="paypal-return-url">
+                        <input type="hidden" name="cancel_return" id="paypal-cancel-url">
+                        <button class="btn primary-btn payment-submit" type="submit">Continue to PayPal <span aria-hidden="true">→</span></button>
+                    </form>
+                    <p class="payment-security">PayPal processes the payment. This shop does not receive or store card details. After payment, PayPal will return you here; the order remains unconfirmed until PayPal reports a verified payment.</p>
+                    <p class="payment-security">Questions? Email <a href="mailto:celia@jxypaddles.com">celia@jxypaddles.com</a> and include your order number.</p>
+                </div>
+            </div>
+        </section>
+        <section class="payment-error" id="order-error" hidden>
+            <h1>Order not found</h1>
+            <p id="order-error-message">Please return to the shop and start checkout again.</p>
+            <a href="/shop/" class="btn primary-btn">Back to Shop</a>
+        </section>
+    </main>
+    <script>
+        const orderId = new URLSearchParams(location.search).get('order');
+        const card = document.getElementById('order-card');
+        const error = document.getElementById('order-error');
+        const errorMessage = document.getElementById('order-error-message');
+        const money = (value) => 'US$' + Number(value || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        (async () => {
+            if (!orderId) { error.hidden = false; return; }
+            try {
+                const response = await fetch('/api/shop/checkout/session/' + encodeURIComponent(orderId));
+                const result = await response.json();
+                if (!response.ok || !result.order) throw new Error(result.error || 'Order could not be loaded.');
+                const order = result.order;
+                document.getElementById('order-id').textContent = order.id;
+                document.getElementById('order-item').textContent = order.itemName;
+                document.getElementById('order-quantity').textContent = order.quantity;
+                document.getElementById('order-total').textContent = money(order.total);
+                const hostedButtons = {
+                    'Best Seller Set': { id: 'ZSGUH2PZAVGAS', price: 'US$72' },
+                    'Gold Box Set': { id: '2G9GBLYFJGQTS', price: 'US$34' },
+                    'Hard Case Set': { id: 'PSSJ4FEYDAUCC', price: 'US$225' },
+                    'Black Box Set': { id: '3RLWAMF3V9HR4', price: 'US$102' },
+                    'Large-logo Carbon Box Set': { id: 'RJCN846FA3RTN', price: 'US$225' },
+                    'Beginner Fiberglass Paddle - Black': { id: 'J23EXF2WVEZWA', price: 'US$15' },
+                    'Beginner Fiberglass Paddle - Blue': { id: 'K5C7FHS7JWNNG', price: 'US$15' },
+                    'Beginner Fiberglass Paddle - Green': { id: '78JVUK7SR6XE6', price: 'US$15' },
+                    'Beginner Fiberglass Paddle - Orange': { id: 'HEXXC7FRGCQ3N', price: 'US$15' },
+                    'Beginner Fiberglass Paddle - Red': { id: 'DVQVDSY8UDC4J', price: 'US$15' },
+                    'Advanced Carbon Paddle - Black White': { id: 'VBBHRLACH8YPW', price: 'US$31' },
+                    'Advanced Carbon Paddle - Black Green': { id: '35TDBL5USQ2YW', price: 'US$31' },
+                    'Advanced Carbon Paddle - Black Gradient': { id: 'KSZDNSRDNGA3J', price: 'US$31' },
+                    'Advanced Carbon Paddle - Red Gradient': { id: 'PVLL95P86ZLB4', price: 'US$31' },
+                    'Advanced Carbon Paddle - Brown Black': { id: 'RCTWWNDD7PUZ6', price: 'US$31' },
+                    'Advanced Carbon Paddle - Red Black': { id: 'XBKBPE7R735PL', price: 'US$31' },
+                    'Professional Large-logo Paddle': { id: 'CCELZSWXPK7C4', price: 'US$84' },
+                    'Professional Foam Paddle': { id: '435CVRLE847GC', price: 'US$84' },
+                    'Basic Ball Bag': { id: 'KJ7CCLGWNTX8L', price: 'US$6' },
+                    'Single Paddle Cover': { id: '7K7RHVH76FDSN', price: 'US$6' },
+                    'Black Pickleball Sling Bag': { id: '95TGZP7HVMMD2', price: 'US$16.90' },
+                    'Cream Pickleball Sling Bag': { id: '3ADTBTCYUT422', price: 'US$16.90' },
+                    'Logo Injection Ball': { id: '62BU5TERSD9BL', price: 'US$1' },
+                    'Logo Rotomolded Ball': { id: 'HMHGJ28479MQC', price: 'US$2' },
+                    'Green Steel Frame Net': { id: 'KEBRASQJLF8PA', price: 'US$1,020' },
+                    'Black Mobile Net': { id: 'FGM53DRSKLBG2', price: 'US$134' }
+                };
+                const hostedButton = hostedButtons[order.itemName];
+                const isHostedProduct = Boolean(hostedButton) && order.payment?.provider === 'PayPal Hosted Button';
+                document.getElementById('order-status').textContent = isHostedProduct ? 'Awaiting PayPal payment' : 'Awaiting confirmation';
+                document.getElementById('manual-panel').hidden = isHostedProduct;
+                document.getElementById('paypal-panel').hidden = !isHostedProduct;
+                if (isHostedProduct) {
+                    document.getElementById('order-kicker').textContent = 'PayPal checkout';
+                    document.getElementById('order-heading').textContent = 'Complete your payment';
+                    document.getElementById('order-intro').textContent = `Your order has been recorded. Continue to PayPal to pay for the ${order.itemName}.`;
+                    document.getElementById('paypal-hosted-button').action = `https://www.paypal.com/ncp/payment/${hostedButton.id}`;
+                    document.getElementById('paypal-intro').textContent = `Continue to PayPal's secure checkout for one ${order.itemName}. Check that PayPal displays the current ${hostedButton.price} price before confirming.`;
+                    const successUrl = new URL('/checkout-success.html', location.origin);
+                    successUrl.searchParams.set('order', order.id);
+                    const cancelUrl = new URL('/payment.html', location.origin);
+                    cancelUrl.searchParams.set('order', order.id);
+                    document.getElementById('paypal-return-url').value = successUrl.href;
+                    document.getElementById('paypal-cancel-url').value = cancelUrl.href;
+                }
+                card.hidden = false;
+            } catch (e) {
+                errorMessage.textContent = e.message || 'Please return to the shop and start checkout again.';
+                error.hidden = false;
+            }
+        })();
+    </script>
+</body>
+</html>

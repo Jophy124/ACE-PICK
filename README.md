@@ -1,20 +1,23 @@
 # ACE PICK Website
 
-Independent product and brand website for [acepickpaddles.com](https://acepickpaddles.com/), built with Node.js and Express.
+Custom Node.js / Express website for https://acepickpaddles.com/. This is not a Shopify theme.
 
-## Local preview
+## Run locally
 
-Requires Node.js 22 or later.
-
-Run npm ci, then node setup-local.cjs, then npm start in PowerShell.
-
-Open http://127.0.0.1:3000/. The local setup creates a development-only .env and admin key file; they stay local and are excluded from Git.
+Requires Node.js 20 or later. Run npm ci, node setup-local.cjs, then npm start. Open http://127.0.0.1:3000/.
 
 ## Features
 
-- Product catalogue with category and keyword search, product detail images, design selection, and enquiry form.
-- Product enquiries saved in the private data/ directory.
-- Private admin page at /admin.html for reviewing enquiries.
-- Responsive English storefront with bundled fonts and media.
+- Rounded Nunito typography, original ACE PICK logo, animated product carousel and pickleball ticker.
+- Compact product catalogue with category filters, keyword search, design images and quote prefill.
+- Existing online shop and checkout remain available at /shop/; legacy checkout URLs redirect there.
+- Private enquiry administration at /admin.html, follow-up statuses, notes and CSV export.
+- Optional SMTP notifications and sales assignment configured through environment variables.
 
-For a production deployment, configure server environment variables using .env.example. Never publish production credentials or enquiry records.
+## Production release
+
+Published on 2026-12-14. The public homepage is the redesigned catalogue; /shop/ retains the existing storefront and order API. Existing order data and database configuration are preserved.
+
+Copy .env.example to .env and configure production settings. Keep the existing environment and data directory when deploying. The application only serves explicitly allowed public pages and assets. Never commit .env, customer records, administrator keys, SSH keys or node_modules.
+
+The production service is managed by systemd and Nginx. Back up application code, private data and configuration before updates; run npm ci and node --check server.js before restarting the service. Verify HTTPS, assets, enquiries and shop routes after deployment.
